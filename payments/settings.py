@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings
 
 DATABASE_POOL_SIZE = 5
@@ -23,3 +24,20 @@ def get_database_settings() -> DatabaseSettings:
         DatabaseSettings: Settings read from the environment.
     """
     return DatabaseSettings()
+
+
+class ApiSettings(BaseSettings):
+    """HTTP API settings."""
+
+    api_key: SecretStr
+
+
+@lru_cache
+def get_api_settings() -> ApiSettings:
+    """
+    Returns cached HTTP API settings.
+
+    Returns:
+        ApiSettings: Settings read from the environment.
+    """
+    return ApiSettings()
