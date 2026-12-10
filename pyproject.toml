@@ -1,0 +1,33 @@
+[project]
+name = "payments"
+version = "0.1.0"
+requires-python = ">=3.14"
+
+[tool.black]
+line-length = 100
+target-version = ["py314"]
+extend-exclude = "^/(env|venv|.venv)/"
+
+[tool.isort]
+profile = "black"
+line_length = 100
+extend_skip = ["env", "venv", ".venv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+
+[tool.pylint.main]
+py-version = "3.14"
+ignore-paths = ["^migrations/.*$"]
+
+[tool.pylint.design]
+max-attributes = 12
+
+[tool.pylint.format]
+max-line-length = 100
+
+[tool.pylint."messages control"]
+disable = ["too-few-public-methods"]
